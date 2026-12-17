@@ -29,6 +29,70 @@
 .object{--pose:rotateX(12deg) rotateY(-23deg) rotateZ(-4deg);--hover:rotateX(2deg) rotateY(13deg)}
 .object i{left:calc(8% + var(--n)*17%);bottom:16%;width:13%;height:var(--h);background:linear-gradient(165deg,var(--glow),var(--accent));border-radius:5px 5px 0 0;transform:translateZ(25px)}.object i:after,.object i:before{content:"";position:absolute;background:var(--accent);width:52%;height:100%;left:100%;transform-origin:left;transform:rotateY(64deg)}.object i:before{left:0;top:0;width:100%;height:19px;background:#a9ffeb;transform-origin:top;transform:rotateX(-68deg)}.object b{inset:0 0 14%;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 21%);transform:translateZ(-11px)}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://locodatos.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:55%;--cover-mobile-focus:69%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Proyectos y casos</div>
         <h1 id="portada">Datos que explican lo que pasa</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><i style="--n:0;--h:23%"></i><i style="--n:1;--h:44%"></i><i style="--n:2;--h:38%"></i><i style="--n:3;--h:63%"></i><i style="--n:4;--h:79%"></i><b></b></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -76,7 +146,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Del dato a la decisión</h2>
       <p>Empieza con una pregunta, define el indicador y muestra un desglose que otra persona pueda comprobar. En asistencia, el total por sí solo dice poco si no puedes ubicar dónde empieza el cambio.</p>
     </section>
